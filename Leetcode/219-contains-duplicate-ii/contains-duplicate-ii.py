@@ -5,12 +5,15 @@ class Solution(object):
         :type k: int
         :rtype: bool
         """
-
-        seen = set()
+        seen={}
         for i in range(len(nums)):
-            if nums[i] in seen:
-                return True
-            seen.add(nums[i])
-            if i >= k:
-                seen.remove(nums[i-k])
-        return False
+            if nums[i] not in seen:
+                seen[nums[i]]=i
+            else:
+                if abs(seen[nums[i]]-i) <= k:
+                    return True
+                seen[nums[i]]=i
+        return False      
+            
+            
+            
