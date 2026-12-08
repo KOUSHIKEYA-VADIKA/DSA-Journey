@@ -1,17 +1,17 @@
 class Solution(object):
     def majorityElement(self, nums):
-
         """
         :type nums: List[int]
         :rtype: int
         """
-        #tc:O(n)
-        #sc:O(n)
-        d={}
-        size=len(nums)
-        for num in nums:
-            if num not in d:d[num]=1
-            else:d[num]=d[num]+1
-        for i in d:
-            if d[i] > size//2 :return i
-            
+        seen={}
+        for i in range(len(nums)):
+            if nums[i] not in seen:
+                seen[nums[i]]=1
+            else:
+                seen[nums[i]]+=1
+        for i,j in seen.items():
+            if j>(len(nums)//2):
+                return i
+        
+        
