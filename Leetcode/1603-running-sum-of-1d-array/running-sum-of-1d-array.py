@@ -4,17 +4,6 @@ class Solution(object):
         :type nums: List[int]
         :rtype: List[int]
         """
-        sum=0
-        k=[]
-        for i in range(len(nums)):
-            if i==0:
-                sum=nums[i]
-                k.append(sum) 
-            else:
-                sum+=nums[i]
-                k.append(sum)
-        return k
-                
-
-
-        
+        for i in range(1,len(nums)):
+            nums[i]=nums[i]+nums[i-1]
+        return nums
