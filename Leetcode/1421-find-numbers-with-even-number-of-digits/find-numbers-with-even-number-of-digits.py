@@ -6,6 +6,5 @@ class Solution(object):
         """
         count=0
         for i in nums:
-            s=str(i)
-            if len(s)%2==0:count+=1
+            if len(str((i)))%2==0:count+=1
         return count
