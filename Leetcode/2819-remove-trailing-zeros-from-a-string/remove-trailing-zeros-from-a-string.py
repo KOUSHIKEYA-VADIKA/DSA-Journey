@@ -5,8 +5,7 @@ class Solution:
             if int(num[i])>0:
                 index=i
                 break
-        if len(num)<=1:
-            return num
+        if len(num)<=1:return num
         else :
             s=num[:index+1]
             return s
