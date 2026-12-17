@@ -6,9 +6,7 @@ class Solution(object):
         """
         stack=[]
         for i in range(len(s)):
-            if stack and s[i]==stack[-1]:
-                stack.pop()
-            else:
-                stack.append(s[i])
+            if stack and s[i]==stack[-1]:stack.pop()
+            else:stack.append(s[i])
         return "".join(stack)
         
